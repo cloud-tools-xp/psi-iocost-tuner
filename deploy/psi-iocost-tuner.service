@@ -1,0 +1,18 @@
+[Unit]
+Description=PSI + eBPF Dynamic Block I/O QoS Controller
+After=network.target local-fs.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/psi-iocost-tuner --dev 259:0 --protect db.slice --target-lat 2000 --metrics-addr :9102
+Restart=on-failure
+RestartSec=3s
+
+# Minimal permissions for eBPF and Cgroup
+AmbientCapabilities=CAP_BPF CAP_PERFMON CAP_SYS_ADMIN
+CapabilityBoundingSet=CAP_BPF CAP_PERFMON CAP_SYS_ADMIN
+ProtectSystem=strict
+ReadWritePaths=/sys/fs/cgroup
+
+[Install]
+WantedBy=multi-user.target

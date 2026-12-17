@@ -1,0 +1,70 @@
+{
+  "title": "PSI + eBPF Dynamic iocost Tuner",
+  "uid": "psi-iocost-tuner-v1",
+  "timezone": "browser",
+  "refresh": "1s",
+  "time": { "from": "now-5m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Protected Cgroup p99 Latency vs. Dynamic io.cost.qos Target (us)",
+      "type": "timeseries",
+      "gridPos": { "h": 10, "w": 12, "x": 0, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "µs",
+          "custom": { "lineWidth": 2, "fillOpacity": 15 }
+        }
+      },
+      "targets": [
+        {
+          "expr": "iocost_tuner_ebpf_p99_latency_microseconds",
+          "legendFormat": "eBPF p99 Latency ({{cgroup}})"
+        },
+        {
+          "expr": "iocost_tuner_qos_target_latency_microseconds",
+          "legendFormat": "Dynamic io.cost.qos rlat/wlat"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "IO Pressure Stall (PSI some avg10 %) & Congestion Ratio",
+      "type": "timeseries",
+      "gridPos": { "h": 10, "w": 12, "x": 12, "y": 0 },
+      "fieldConfig": {
+        "defaults": {
+          "custom": { "lineWidth": 2, "fillOpacity": 15 }
+        }
+      },
+      "targets": [
+        {
+          "expr": "iocost_tuner_psi_some_avg10_percent",
+          "legendFormat": "PSI some avg10 (%)"
+        },
+        {
+          "expr": "iocost_tuner_congestion_pressure_ratio",
+          "legendFormat": "Congestion Pressure Ratio (>1.0 = Throttle)"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Protected Cgroup Throughput (IOPS)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 24, "x": 0, "y": 10 },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "iops",
+          "custom": { "lineWidth": 2, "fillOpacity": 10 }
+        }
+      },
+      "targets": [
+        {
+          "expr": "iocost_tuner_ebpf_iops",
+          "legendFormat": "Completed IOPS ({{cgroup}})"
+        }
+      ]
+    }
+  ]
+}

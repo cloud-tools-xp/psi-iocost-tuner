@@ -1,0 +1,14 @@
+# Compiled binaries and test disk images
+bin/
+*.img
+
+# Generated eBPF headers and bpf2go artifacts
+internal/bpf/*_bpfel.go
+internal/bpf/*_bpfel.o
+internal/bpf/*_bpfeb.go
+internal/bpf/*_bpfeb.o
+
+# IDE / OS metadata
+.idea/
+.vscode/
+.DS_Store
